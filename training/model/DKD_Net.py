@@ -296,8 +296,8 @@ class DKD_Net(torch.nn.Module):
             else:
                 features_t, features_o = self._forwarding_networks(input_data_resized)
 
-            features_t = F.interpolate(features_t, size=(H, W), align_keypoints=True, mode='bilinear')
-            features_o = F.interpolate(features_o, size=(H, W), align_keypoints=True, mode='bilinear')
+            features_t = F.interpolate(features_t, size=(H, W),  align_corners=True, mode='bilinear')
+            features_o = F.interpolate(features_o, size=(H, W),  align_corners=True, mode='bilinear')
 
             if idx_level == 0:
                 features_key = features_t
@@ -356,7 +356,7 @@ class DKD_Net(torch.nn.Module):
 
         target_resize = int(H / (self.factor_scaling ** idx_level)), int(W / (self.factor_scaling ** idx_level))
 
-        input_data_resized = F.interpolate(input_data_smooth, size=target_resize, align_keypoints=True, mode='bilinear')
+        input_data_resized = F.interpolate(input_data_smooth, size=target_resize, align_corners=True, mode='bilinear')
 
         input_data_resized = self.local_norm_image(input_data_resized)
 
